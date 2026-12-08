@@ -3,6 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { ManualMetadata } from './ManualMetadata';
+import type { RomArcadeDBMetadata } from './RomArcadeDBMetadata';
 import type { RomCsdbMetadata } from './RomCsdbMetadata';
 import type { RomDemozooMetadata } from './RomDemozooMetadata';
 import type { RomFileSchema } from './RomFileSchema';
@@ -48,6 +49,10 @@ export type SimpleRomSchema = {
      * The CSDb release ID, for Commodore 64 releases.
      */
     csdb_id: (number | null);
+    /**
+     * The MAME set name Arcade Database matched, for arcade sets.
+     */
+    arcadedb_id: (string | null);
     steam_id: (number | null);
     /**
      * A random ID generated for the ES-DE `gamelist.xml` entry when it was read.
@@ -151,6 +156,10 @@ export type SimpleRomSchema = {
      * The raw CSDb metadata. An empty object when there is no match, and null when `with_provider_metadata` is false.
      */
     csdb_metadata: (RomCsdbMetadata | null);
+    /**
+     * The raw Arcade Database metadata. An empty object when there is no match, and null when `with_provider_metadata` is false.
+     */
+    arcadedb_metadata: (RomArcadeDBMetadata | null);
     /**
      * The raw Steam metadata, with each achievement's stored icon paths. An empty object when there is no match, and null when `with_provider_metadata` is false.
      */

@@ -39,7 +39,8 @@ type SourceName =
   | "Flashpoint"
   | "Launchbox"
   | "Libretro"
-  | "Steam";
+  | "Steam"
+  | "ArcadeDB";
 
 type SourceFilter = {
   name: SourceName;
@@ -106,6 +107,7 @@ const isFlashpointFiltered = ref(true);
 const isLaunchboxFiltered = ref(true);
 const isLibretroFiltered = ref(true);
 const isSteamFiltered = ref(true);
+const isArcadeDBFiltered = ref(true);
 
 const sourceFilters = computed<SourceFilter[]>(() => [
   {
@@ -157,6 +159,13 @@ const sourceFilters = computed<SourceFilter[]>(() => [
     enabled: !!heartbeat.value.METADATA_SOURCES.STEAM_API_ENABLED,
     active: isSteamFiltered.value,
   },
+  {
+    name: "ArcadeDB",
+    label: "Arcade Database",
+    logo: "/assets/scrappers/arcadedb.png",
+    enabled: !!heartbeat.value.METADATA_SOURCES.ARCADEDB_API_ENABLED,
+    active: isArcadeDBFiltered.value,
+  },
 ]);
 
 function toggleSourceFilter(name: SourceName) {
@@ -172,6 +181,8 @@ function toggleSourceFilter(name: SourceName) {
   else if (name === "Libretro")
     isLibretroFiltered.value = !isLibretroFiltered.value;
   else if (name === "Steam") isSteamFiltered.value = !isSteamFiltered.value;
+  else if (name === "ArcadeDB")
+    isArcadeDBFiltered.value = !isArcadeDBFiltered.value;
 }
 
 const filteredMatchedRoms = computed(() =>
@@ -183,7 +194,8 @@ const filteredMatchedRoms = computed(() =>
       (r.flashpoint_id && isFlashpointFiltered.value) ||
       (r.launchbox_id && isLaunchboxFiltered.value) ||
       (r.libretro_id && isLibretroFiltered.value) ||
-      (r.steam_id && isSteamFiltered.value),
+      (r.steam_id && isSteamFiltered.value) ||
+      (r.arcadedb_id && isArcadeDBFiltered.value),
   ),
 );
 
@@ -250,6 +262,7 @@ async function onBodyConfirm(payload: ConfirmPayload) {
     launchbox_id: matchedRom.launchbox_id || null,
     libretro_id: matchedRom.libretro_id || null,
     steam_id: matchedRom.steam_id || null,
+    arcadedb_id: matchedRom.arcadedb_id || null,
     name: matchedRom.name || null,
     slug: matchedRom.slug || null,
     summary: matchedRom.summary || null,
@@ -262,6 +275,7 @@ async function onBodyConfirm(payload: ConfirmPayload) {
       matchedRom.launchbox_url_cover ||
       matchedRom.libretro_url_cover ||
       matchedRom.steam_url_cover ||
+      matchedRom.arcadedb_url_cover ||
       null,
   };
 

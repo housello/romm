@@ -35,6 +35,7 @@ const defaultHeartbeat: Heartbeat = {
     DEMOZOO_API_ENABLED: false,
     POUET_API_ENABLED: false,
     CSDB_API_ENABLED: false,
+    ARCADEDB_API_ENABLED: false,
     STEAM_API_ENABLED: false,
     LIBRETRO_API_ENABLED: false,
   },
@@ -245,6 +246,14 @@ export default defineStore("heartbeat", {
           value: "csdb",
           logo_path: "/assets/scrappers/csdb.png",
           disabled: !this.value.METADATA_SOURCES?.CSDB_API_ENABLED
+            ? i18n.global.t("scan.disabled-by-admin")
+            : "",
+        },
+        {
+          name: "Arcade Database",
+          value: "arcadedb",
+          logo_path: "/assets/scrappers/arcadedb.png",
+          disabled: !this.value.METADATA_SOURCES?.ARCADEDB_API_ENABLED
             ? i18n.global.t("scan.disabled-by-admin")
             : "",
         },

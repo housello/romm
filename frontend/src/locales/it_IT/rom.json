@@ -309,6 +309,7 @@
   "player-count": "Giocatori",
   "players-n": "{n} giocatori",
   "previous-game": "Gioco precedente",
+  "provider-arcadedb-id": "ID Arcade Database",
   "provider-csdb-id": "ID CSDb",
   "provider-demozoo-id": "ID Demozoo",
   "provider-flashpoint-id": "ID Flashpoint",

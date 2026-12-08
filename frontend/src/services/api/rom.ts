@@ -808,6 +808,7 @@ async function updateRom({
     ["demozoo_id", toFormIdValue(rom.demozoo_id)],
     ["pouet_id", toFormIdValue(rom.pouet_id)],
     ["csdb_id", toFormIdValue(rom.csdb_id)],
+    ["arcadedb_id", toFormIdValue(rom.arcadedb_id)],
     ["steam_id", toFormIdValue(rom.steam_id)],
     ["libretro_id", toFormIdValue(rom.libretro_id)],
   ];

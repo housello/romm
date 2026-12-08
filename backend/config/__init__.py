@@ -182,6 +182,8 @@ DEMOZOO_API_KEY: Final[str | None] = _get_env("DEMOZOO_API_KEY")
 POUET_API_ENABLED: Final[bool] = safe_str_to_bool(_get_env("POUET_API_ENABLED"))
 # CSDb XML webservice, C64 stills
 CSDB_API_ENABLED: Final[bool] = safe_str_to_bool(_get_env("CSDB_API_ENABLED"))
+# Arcade Database (public JSON, no API key), MAME sets only
+ARCADEDB_API_ENABLED: Final[bool] = safe_str_to_bool(_get_env("ARCADEDB_API_ENABLED"))
 
 # STEAM
 STEAM_API_ENABLED: Final[bool] = safe_str_to_bool(_get_env("STEAM_API_ENABLED"))

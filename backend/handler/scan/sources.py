@@ -7,6 +7,7 @@ from typing import Any, Final, TypedDict, cast
 
 from config.config_manager import config_manager as cm
 from handler.metadata import (
+    meta_arcadedb_handler,
     meta_csdb_handler,
     meta_demozoo_handler,
     meta_flashpoint_handler,
@@ -35,6 +36,7 @@ from handler.metadata.ss_handler import SCREENSAVER_PLATFORM_LIST
 from handler.metadata.steam_handler import STEAM_PLATFORMS
 from models.platform import Platform
 from models.rom import Rom
+from utils.arcade_platforms import MAME_SHORTNAME_PLATFORMS
 
 LOGGER_MODULE_NAME = {"module_name": "scan"}
 
@@ -64,6 +66,7 @@ class MetadataSource(enum.StrEnum):
     DEMOZOO = "demozoo"  # Demozoo
     POUET = "pouet"  # Pouët
     CSDB = "csdb"  # CSDb (C64)
+    ARCADEDB = "arcadedb"  # Arcade Database (MAME sets)
     STEAM = "steam"  # Steam storefront
     GAMELIST = "gamelist"  # ES-DE gamelist.xml
     LIBRETRO = "libretro"  # Libretro thumbnails
@@ -217,6 +220,11 @@ RESCAN_RULES: Final[Mapping[MetadataSource, RescanRule]] = {
     MetadataSource.DEMOZOO: RescanRule("demozoo_id", "demozoo_metadata"),
     MetadataSource.POUET: RescanRule("pouet_id", "pouet_metadata"),
     MetadataSource.CSDB: RescanRule("csdb_id", "csdb_metadata"),
+    MetadataSource.ARCADEDB: RescanRule(
+        "arcadedb_id",
+        "arcadedb_metadata",
+        platform_supported=lambda p: p.slug in MAME_SHORTNAME_PLATFORMS,
+    ),
     MetadataSource.STEAM: RescanRule(
         "steam_id",
         "steam_metadata",
@@ -337,6 +345,7 @@ def get_enabled_metadata_sources() -> list[str]:
         MetadataSource.DEMOZOO: meta_demozoo_handler,
         MetadataSource.POUET: meta_pouet_handler,
         MetadataSource.CSDB: meta_csdb_handler,
+        MetadataSource.ARCADEDB: meta_arcadedb_handler,
         MetadataSource.STEAM: meta_steam_handler,
         MetadataSource.TGDB: meta_tgdb_handler,
         MetadataSource.LIBRETRO: meta_libretro_handler,

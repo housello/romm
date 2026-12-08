@@ -12,6 +12,7 @@ from fastapi import HTTPException, status
 
 from exceptions.endpoint_exceptions import SGDBInvalidAPIKeyException
 from handler.auth.rom_visibility import RomVisibilityFilter
+from handler.metadata.arcadedb_handler import ArcadeDBRom
 from handler.metadata.base_handler import CoverResource, CoverResult
 from handler.metadata.igdb_handler import IGDBRom
 from handler.metadata.moby_handler import MobyGamesRom
@@ -32,6 +33,7 @@ _BY_NAME = {
     "meta_steam_handler": [
         SteamRom(steam_id=4, name="From Steam", url_cover="https://cdn/4.jpg")
     ],
+    "meta_arcadedb_handler": [],
 }
 
 
@@ -138,6 +140,31 @@ def test_a_non_numeric_id_is_still_a_client_error(client, access_token, rom):
     )
 
     assert response.status_code == status.HTTP_500_INTERNAL_SERVER_ERROR
+
+
+def test_a_mame_set_name_finds_its_arcadedb_match(client, access_token, rom):
+    """Arcade Database ids are set names, so an id search needn't be a number."""
+    sf2ce = ArcadeDBRom(
+        arcadedb_id="sf2ce",
+        name="Street Fighter II': Champion Edition (World 920513)",
+        url_cover="https://adb/sf2ce/flyer",
+    )
+    with (
+        patch("endpoints.search.meta_arcadedb_handler.is_enabled", return_value=True),
+        patch(
+            "endpoints.search.meta_arcadedb_handler.get_matched_roms_by_name",
+            new=AsyncMock(return_value=[sf2ce]),
+        ),
+    ):
+        response = client.get(
+            f"/api/search/roms?rom_id={rom.id}&search_term=sf2ce&search_by=id",
+            headers={"Authorization": f"Bearer {access_token}"},
+        )
+
+    assert response.status_code == status.HTTP_200_OK
+    [match] = response.json()
+    assert match["arcadedb_id"] == "sf2ce"
+    assert match["arcadedb_url_cover"] == "https://adb/sf2ce/flyer"
 
 
 def _cover(name: str, url: str) -> CoverResult:

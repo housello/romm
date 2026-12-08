@@ -23,6 +23,7 @@ from handler.database import db_collection_handler, db_rom_handler
 from handler.database.rom_filters import RomFiltersDict
 from handler.filesystem.resources_handler import FSResourcesHandler
 from handler.filesystem.roms_handler import FSRomsHandler
+from handler.metadata.arcadedb_handler import ArcadeDBHandler
 from handler.metadata.csdb_handler import CsdbHandler
 from handler.metadata.demozoo_handler import DemozooHandler
 from handler.metadata.flashpoint_handler import FlashpointHandler, FlashpointRom
@@ -3396,6 +3397,7 @@ REFETCH_CASES: list[tuple[str, type, str, int | str]] = [
     ("pouet_id", PouetHandler, "18", 18),
     ("csdb_id", CsdbHandler, "19", 19),
     ("hltb_id", HLTBHandler, "20", 20),
+    ("arcadedb_id", ArcadeDBHandler, "sf2ce", "sf2ce"),
 ]
 
 

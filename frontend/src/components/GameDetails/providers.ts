@@ -119,6 +119,13 @@ export const PROVIDERS: Provider[] = [
     url: (id) => `https://csdb.dk/release/?id=${id}`,
   },
   {
+    key: "arcadedb_id",
+    name: "Arcade Database",
+    color: "var(--r-color-provider-hltb)",
+    logo: "/assets/scrappers/arcadedb.png",
+    url: (id) => `https://adb.arcadeitalia.net/?mame=${id}`,
+  },
+  {
     key: "steam_id",
     name: "Steam",
     color: "var(--r-color-provider-steam)",

@@ -621,6 +621,8 @@ PLAIN_COLUMNS: list[sa.Column[Any]] = [
         server_default=sa.false(),
     ),
     sa.Column(MAME_METADATA_COLUMN, CustomJSON()),
+    sa.Column("arcadedb_id", sa.String(length=32)),
+    sa.Column("arcadedb_metadata", CustomJSON()),
 ]
 
 

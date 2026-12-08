@@ -26,6 +26,7 @@ from endpoints.responses.assets import (
     UserStateSchema,
 )
 from endpoints.responses.snapshots import ChannelSchema, build_channel_schemas
+from handler.metadata.arcadedb_handler import ArcadeDBMetadata
 from handler.metadata.csdb_handler import CsdbMetadata
 from handler.metadata.demozoo_handler import DemozooMetadata
 from handler.metadata.flashpoint_handler import FlashpointMetadata
@@ -151,6 +152,11 @@ RomCsdbMetadata = TypedDict(  # type: ignore[misc]
     {k: NotRequired[v] for k, v in get_type_hints(CsdbMetadata).items()},
     total=False,
 )
+RomArcadeDBMetadata = TypedDict(  # type: ignore[misc]
+    "RomArcadeDBMetadata",
+    {k: NotRequired[v] for k, v in get_type_hints(ArcadeDBMetadata).items()},
+    total=False,
+)
 RomSteamMetadata = TypedDict(  # type: ignore[misc]
     "RomSteamMetadata",
     {k: NotRequired[v] for k, v in get_type_hints(SteamMetadata).items()},
@@ -198,6 +204,7 @@ _METADATA_NAME_LIST_KEYS: Final = {
     "demozoo_metadata": _name_list_keys(RomDemozooMetadata),
     "pouet_metadata": _name_list_keys(RomPouetMetadata),
     "csdb_metadata": _name_list_keys(RomCsdbMetadata),
+    "arcadedb_metadata": _name_list_keys(RomArcadeDBMetadata),
     "steam_metadata": _name_list_keys(RomSteamMetadata),
     "gamelist_metadata": _name_list_keys(RomGamelistMetadata),
     "manual_metadata": _name_list_keys(ManualMetadata),
@@ -425,6 +432,8 @@ class RomSchema(BaseModel):
     """The Pouët production ID, for demoscene releases."""
     csdb_id: int | None
     """The CSDb release ID, for Commodore 64 releases."""
+    arcadedb_id: str | None
+    """The MAME set name Arcade Database matched, for arcade sets."""
     steam_id: int | None
     gamelist_id: str | None
     """A random ID generated for the ES-DE `gamelist.xml` entry when it was read."""
@@ -485,6 +494,8 @@ class RomSchema(BaseModel):
     """The raw Pouët metadata. An empty object when there is no match, and null when `with_provider_metadata` is false."""
     csdb_metadata: RomCsdbMetadata | None
     """The raw CSDb metadata. An empty object when there is no match, and null when `with_provider_metadata` is false."""
+    arcadedb_metadata: RomArcadeDBMetadata | None
+    """The raw Arcade Database metadata. An empty object when there is no match, and null when `with_provider_metadata` is false."""
     steam_metadata: RomSteamMetadata | None = Field(
         validation_alias=AliasChoices("merged_steam_metadata", "steam_metadata")
     )

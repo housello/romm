@@ -87,6 +87,7 @@ PROVIDER_METADATA_COLUMNS: Final = (
     "demozoo_metadata",
     "pouet_metadata",
     "csdb_metadata",
+    "arcadedb_metadata",
     "steam_metadata",
     "gamelist_metadata",
 )
@@ -771,6 +772,7 @@ class RomFacets(BaseModel):
     steam_id: Mapped[int | None] = mapped_column(Integer(), default=None)
     gamelist_id: Mapped[str | None] = mapped_column(String(length=100), default=None)
     libretro_id: Mapped[str | None] = mapped_column(String(length=64), default=None)
+    arcadedb_id: Mapped[str | None] = mapped_column(String(length=32), default=None)
     min_age: Mapped[int | None] = mapped_column(Integer(), default=None)
 
     # The arcade filters, from MAME's machine list.
@@ -893,6 +895,7 @@ class Rom(BaseModel):
     steam_id: Mapped[int | None] = mapped_column(Integer(), default=None)
     gamelist_id: Mapped[str | None] = mapped_column(String(length=100), default=None)
     libretro_id: Mapped[str | None] = mapped_column(String(length=64), default=None)
+    arcadedb_id: Mapped[str | None] = mapped_column(String(length=32), default=None)
 
     __table_args__ = (
         # A custom library structure can hold the same file name in two folders,
@@ -1012,6 +1015,7 @@ class Rom(BaseModel):
         Index("idx_roms_steam_id", "steam_id"),
         Index("idx_roms_gamelist_id", "gamelist_id"),
         Index("idx_roms_libretro_id", "libretro_id"),
+        Index("idx_roms_arcadedb_id", "arcadedb_id"),
         Index("idx_roms_title_id", "title_id"),
         # Searching the gallery by a hash digest
         Index("idx_roms_crc_hash", "crc_hash"),
@@ -1070,6 +1074,9 @@ class Rom(BaseModel):
         CustomJSON(), default=dict
     )
     csdb_metadata: Mapped[dict[str, Any] | None] = mapped_column(
+        CustomJSON(), default=dict
+    )
+    arcadedb_metadata: Mapped[dict[str, Any] | None] = mapped_column(
         CustomJSON(), default=dict
     )
     steam_metadata: Mapped[dict[str, Any] | None] = mapped_column(
@@ -1474,6 +1481,7 @@ class Rom(BaseModel):
             self.launchbox_metadata,
             self.demozoo_metadata,
             self.pouet_metadata,
+            self.arcadedb_metadata,
         ):
             video_id = valid_youtube_id(blob.get("youtube_video_id")) if blob else None
             if video_id:
@@ -1738,6 +1746,7 @@ METADATA_SOURCE_COLUMNS: dict[str, InstrumentedAttribute[Any]] = {
     "steam": Rom.steam_id,
     "gamelist": Rom.gamelist_id,
     "libretro": Rom.libretro_id,
+    "arcadedb": Rom.arcadedb_id,
 }
 
 
@@ -1765,6 +1774,7 @@ METADATA_SOURCE_FACET_COLUMNS: dict[str, InstrumentedAttribute[Any]] = {
     "steam": RomFacets.steam_id,
     "gamelist": RomFacets.gamelist_id,
     "libretro": RomFacets.libretro_id,
+    "arcadedb": RomFacets.arcadedb_id,
 }
 
 

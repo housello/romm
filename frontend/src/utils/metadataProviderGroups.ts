@@ -17,6 +17,7 @@ export const METADATA_PROVIDER_GROUPS = {
   demozoo: "catalog",
   pouet: "catalog",
   csdb: "catalog",
+  arcadedb: "catalog",
   ra: "specialised",
   sgdb: "specialised",
   hltb: "specialised",

@@ -309,6 +309,7 @@
   "player-count": "Гравці",
   "players-n": "Гравців: {n}",
   "previous-game": "Попередня гра",
+  "provider-arcadedb-id": "ID Arcade Database",
   "provider-csdb-id": "ІД CSDb",
   "provider-demozoo-id": "ІД Demozoo",
   "provider-flashpoint-id": "ІД Flashpoint",

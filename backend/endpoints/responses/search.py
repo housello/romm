@@ -18,6 +18,7 @@ class SearchRomSchema(BaseModel):
     demozoo_id: int | None = None
     steam_id: int | None = None
     libretro_id: str | None = None
+    arcadedb_id: str | None = None
     platform_id: int
     name: str
     slug: str = ""
@@ -31,6 +32,7 @@ class SearchRomSchema(BaseModel):
     demozoo_url_cover: str = ""
     steam_url_cover: str = ""
     libretro_url_cover: str = ""
+    arcadedb_url_cover: str = ""
     is_unidentified: bool
     is_identified: bool
 

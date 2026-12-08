@@ -275,6 +275,8 @@ def _replay(connection: sa.Connection, filename: str) -> None:
         ("0164_player_count_unset.py", "roms_facets"),
         ("0165_mame_arcade_filters.py", "roms"),
         ("0165_mame_arcade_filters.py", "roms_facets"),
+        ("0166_add_arcadedb_metadata.py", "roms"),
+        ("0166_add_arcadedb_metadata.py", "roms_facets"),
     ],
 )
 def test_a_revision_replayed_over_the_migrated_schema_is_a_no_op(
@@ -841,6 +843,8 @@ def test_the_arcade_filters_revision_reverses_and_replays(platform: Platform):
 
             migration.upgrade()
             migration.upgrade()
+            # 0165's triggers predate 0166's mirrored column.
+            _load_migration("0166_add_arcadedb_metadata.py").upgrade()
 
         assert {
             table: _schema_of(connection, table) for table in ("roms", "roms_facets")
@@ -857,6 +861,42 @@ def test_the_arcade_filters_revision_reverses_and_replays(platform: Platform):
             ).scalar()
             == "Clone"
         )
+
+
+def test_the_arcadedb_revision_reverses_and_replays(platform: Platform):
+    """0166 adds the ArcadeDB id and record, and mirrors the id."""
+    migration = _load_migration("0166_add_arcadedb_metadata.py")
+    sf2ce = make_rom(platform, "sf2ce", arcadedb_id="sf2ce")
+
+    def mirrored_id(connection: sa.Connection) -> str | None:
+        return connection.execute(
+            sa.text("SELECT arcadedb_id FROM roms_facets WHERE rom_id = :id"),
+            {"id": sf2ce.id},
+        ).scalar()
+
+    with sync_engine.begin() as connection:
+        before = {
+            table: _schema_of(connection, table) for table in ("roms", "roms_facets")
+        }
+        assert mirrored_id(connection) == "sf2ce"
+        with Operations.context(MigrationContext.configure(connection)):
+            migration.downgrade()
+            assert not has_column(connection, "roms", "arcadedb_id")
+            assert not has_column(connection, "roms", "arcadedb_metadata")
+            assert not has_column(connection, "roms_facets", "arcadedb_id")
+            migration.downgrade()
+
+            migration.upgrade()
+            migration.upgrade()
+
+        assert {
+            table: _schema_of(connection, table) for table in ("roms", "roms_facets")
+        } == before
+
+    # The rebuilt triggers mirror a later write.
+    db_rom_handler.update_rom(sf2ce.id, {"arcadedb_id": "sf2ce"})
+    with sync_engine.connect() as connection:
+        assert mirrored_id(connection) == "sf2ce"
 
 
 def _slot_collations(connection: sa.Connection) -> dict[str, str | None]:

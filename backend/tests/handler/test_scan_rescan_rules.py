@@ -16,6 +16,7 @@ from handler.scan.sources import (
 )
 from models.platform import Platform
 from models.rom import METADATA_SOURCE_COLUMNS, Rom
+from utils.arcade_platforms import MAME_SHORTNAME_PLATFORMS
 
 # A slug each slug-gated source covers; every other source keys off a platform id.
 COVERED_SLUG = {
@@ -23,6 +24,7 @@ COVERED_SLUG = {
     MetadataSource.HLTB: next(iter(HLTB_PLATFORM_LIST)),
     MetadataSource.LIBRETRO: next(iter(LIBRETRO_PLATFORM_LIST)),
     MetadataSource.STEAM: next(iter(STEAM_PLATFORMS)),
+    MetadataSource.ARCADEDB: next(iter(MAME_SHORTNAME_PLATFORMS)),
 }
 
 
@@ -88,6 +90,7 @@ EXPECTED_COLUMNS: dict[MetadataSource, tuple[str, str | None]] = {
     MetadataSource.DEMOZOO: ("demozoo_id", "demozoo_metadata"),
     MetadataSource.POUET: ("pouet_id", "pouet_metadata"),
     MetadataSource.CSDB: ("csdb_id", "csdb_metadata"),
+    MetadataSource.ARCADEDB: ("arcadedb_id", "arcadedb_metadata"),
     MetadataSource.STEAM: ("steam_id", "steam_metadata"),
     MetadataSource.GAMELIST: ("gamelist_id", "gamelist_metadata"),
     MetadataSource.LIBRETRO: ("libretro_id", None),

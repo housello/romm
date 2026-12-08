@@ -56,6 +56,10 @@ export type RomUpdateForm = {
      */
     csdb_id?: (string | null);
     /**
+     * Arcade Database id, the MAME set name.
+     */
+    arcadedb_id?: (string | null);
+    /**
      * Steam app ID.
      */
     steam_id?: (string | null);
@@ -103,6 +107,10 @@ export type RomUpdateForm = {
      * Raw CSDb metadata, as a JSON string.
      */
     raw_csdb_metadata?: (string | null);
+    /**
+     * Raw Arcade Database metadata, as a JSON string.
+     */
+    raw_arcadedb_metadata?: (string | null);
     /**
      * Raw Steam metadata, as a JSON string.
      */

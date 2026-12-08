@@ -191,6 +191,7 @@ def seed_rom_attrs(
                 "demozoo_id": rom.demozoo_id,
                 "pouet_id": rom.pouet_id,
                 "csdb_id": rom.csdb_id,
+                "arcadedb_id": rom.arcadedb_id,
                 "steam_id": rom.steam_id,
                 "libretro_id": rom.libretro_id,
                 **{c: getattr(rom, c) for c in PROVIDER_METADATA_COLUMNS},

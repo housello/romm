@@ -10,6 +10,7 @@ from handler.auth.constants import Scope
 from handler.auth.dependencies import get_rom_visibility_filter
 from handler.database import db_rom_handler
 from handler.metadata import (
+    meta_arcadedb_handler,
     meta_demozoo_handler,
     meta_flashpoint_handler,
     meta_igdb_handler,
@@ -20,6 +21,7 @@ from handler.metadata import (
     meta_ss_handler,
     meta_steam_handler,
 )
+from handler.metadata.arcadedb_handler import ArcadeDBRom
 from handler.metadata.base_handler import CoverResult, MetadataHandler
 from handler.metadata.demozoo_handler import DemozooRom
 from handler.metadata.flashpoint_handler import FlashpointRom
@@ -77,6 +79,17 @@ _NAME_SEARCH_PROVIDERS = (
     "Demozoo",
     "Steam",
 )
+
+
+async def _arcadedb_matches(search_term: str, platform_slug: str) -> list[ArcadeDBRom]:
+    """Arcade Database's set of that name, or none when it can't answer."""
+    try:
+        return await meta_arcadedb_handler.get_matched_roms_by_name(
+            search_term, platform_slug
+        )
+    except Exception as exc:
+        log.error("Error searching Arcade Database: %s", exc)
+        return []
 
 
 def _resolved(
@@ -137,6 +150,7 @@ async def search_rom(
         and not meta_launchbox_handler.is_cloud_enabled()
         and not meta_demozoo_handler.is_enabled()
         and not meta_steam_handler.is_enabled()
+        and not meta_arcadedb_handler.is_enabled()
     ):
         log.error("Search error: No metadata providers enabled")
         raise HTTPException(
@@ -172,8 +186,16 @@ async def search_rom(
     launchbox_matched_roms: list[LaunchboxRom] = []
     demozoo_matched_roms: list[DemozooRom] = []
     steam_matched_roms: list[SteamRom] = []
+    # Arcade Database ids are MAME set names, so it answers both search kinds.
+    arcadedb_matched_roms = await _arcadedb_matches(search_term, rom.platform.slug)
 
-    if search_by.lower() == "id":
+    if (
+        search_by.lower() == "id"
+        and arcadedb_matched_roms
+        and not search_term.isdigit()
+    ):
+        pass
+    elif search_by.lower() == "id":
         try:
             gathered = await asyncio.gather(
                 meta_igdb_handler.get_matched_rom_by_id(rom, int(search_term)),
@@ -285,6 +307,12 @@ async def search_rom(
             meta_steam_handler,
             "steam_id",
             "steam_url_cover",
+        ),
+        MetadataSource.ARCADEDB: (
+            arcadedb_matched_roms,
+            meta_arcadedb_handler,
+            "arcadedb_id",
+            "arcadedb_url_cover",
         ),
     }
 

@@ -309,6 +309,7 @@
   "player-count": "Oyuncular",
   "players-n": "{n} oyuncu",
   "previous-game": "Önceki oyun",
+  "provider-arcadedb-id": "Arcade Database kimliği",
   "provider-csdb-id": "CSDb ID",
   "provider-demozoo-id": "Demozoo ID",
   "provider-flashpoint-id": "Flashpoint ID",
